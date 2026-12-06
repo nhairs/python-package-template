@@ -1,4 +1,4 @@
-FROM python:3.7
+FROM python:3.12
 
 ARG SOURCE_UID
 ARG SOURCE_GID
@@ -13,11 +13,12 @@ RUN mkdir -p /code/src \
 ## ^^ copied from common.Dockerfile - try to keep in sync fo caching
 
 # Base stuff
-RUN su - devuser -c "pip install --user build toml-cli"
-
 ADD . /code
+
 RUN chown -R ${SOURCE_UID_GID} /code # needed twice because added files
 
-#RUN ls -lah /code
+RUN ls -lah /code
+
+RUN su - devuser -c "cd /code && pip install --user build"
 
 CMD echo "docker-compose build python-build complete 🎉"

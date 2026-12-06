@@ -1,18 +1,12 @@
 #!/bin/bash
 set -e
 
-PYPY_VERSION="7.3.9"
-PYTHON_VERSIONS="3.7 3.8 3.9"
+### FUNCTIONS
+### ============================================================================
+function install_pypy {
+    local PYTHON_VERSION=$1
+    local PYPY_VERSION=$2
 
-# Note: pypy-7.3.9 is last version to support python3.7
-
-if [ ! -d /tmp/pypy ]; then
-    mkdir /tmp/pypy
-fi
-
-cd /tmp/pypy
-
-for PYTHON_VERSION in $PYTHON_VERSIONS; do
     FULLNAME="pypy${PYTHON_VERSION}-v${PYPY_VERSION}-linux64"
     FILENAME="${FULLNAME}.tar.bz2"
 
@@ -35,5 +29,16 @@ for PYTHON_VERSION in $PYTHON_VERSIONS; do
     ln -s "/opt/${FULLNAME}/bin/pypy${PYTHON_VERSION}" /usr/bin/
 
     echo ""
+}
 
-done
+### MAIN
+### ============================================================================
+if [ ! -d /tmp/pypy ]; then
+    mkdir /tmp/pypy
+fi
+
+cd /tmp/pypy
+
+install_pypy '3.8' '7.3.11'  # no longer updated
+install_pypy '3.9' '7.3.16'  # no longer updated
+install_pypy '3.10' '7.3.17'
